@@ -1,0 +1,17 @@
+# Copyright 2026 Solutto Consulting LLC. SPDX-License-Identifier: GPL-3.0-or-later
+name: Feature request
+description: Suggest an improvement to the Solutto Time Tracking Moodle plugins.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true

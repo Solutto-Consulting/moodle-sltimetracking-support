@@ -1,0 +1,42 @@
+# Copyright 2026 Solutto Consulting LLC. SPDX-License-Identifier: GPL-3.0-or-later
+name: Bug report
+description: Report a problem with a Solutto Time Tracking Moodle component.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - local_sltimetracking
+        - block_sltimetracking
+        - report_sltimetracking
+        - availability_sltimetracking
+        - Multiple components
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin, Moodle, PHP and database engine/version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Explain the setup and steps using synthetic examples.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized diagnostics
+      description: Exclude passwords, tokens and learner personal data. Report security vulnerabilities privately as described in SECURITY.md.
