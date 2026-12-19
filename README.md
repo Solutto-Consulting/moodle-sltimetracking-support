@@ -1,11 +1,22 @@
 # Solutto Time Tracking for Moodle
 
-Public setup information and issue tracking for the four Time Tracking plugins.
-Development, documentation and review: **Solutto Consulting LLC**.
+Solutto Time Tracking records active learning time in Moodle. Learners can see
+their course totals, teachers can unlock activities after a minimum study time,
+and authorised staff can export course and site reports.
 
-Stable version: **1.2.0**, Moodle build **2026101700**.
-License: **GNU GPL v3 or later**. See LICENSE. This is an independent Solutto
-product; Moodle is a trademark of Moodle Pty Ltd.
+Choose the tracking engine for your Moodle site on the
+[Moodle Marketplace Versions tab](https://marketplace.moodle.com/plugins/local_sltimetracking/versions).
+
+| Moodle series | Stable `local_sltimetracking` release | Engine build |
+| --- | --- | --- |
+| 4.5.x | `1.2.2+commercial` | `2026120900` |
+| 5.3.x | `1.2.3+commercial` | `2026121900` |
+
+[Time Tracking Standard on Moodle Marketplace](https://marketplace.moodle.com/plugins/local_sltimetracking)
+costs **USD 99.60** before applicable taxes. One payment covers all four
+components, English and Spanish guides, and 365 days of published updates and
+support for one production Moodle site. Coverage includes up to four support
+enquiries. Defect reports do not count towards that limit.
 
 ## Components
 
@@ -16,26 +27,46 @@ product; Moodle is a trademark of Moodle Pty Ltd.
 | `report_sltimetracking` | Provides authorised course and site time reports and exports | `report/sltimetracking` |
 | `availability_sltimetracking` | Restricts access until recognised time reaches the configured threshold | `availability/condition/sltimetracking` |
 
-The local plugin supplies the shared services. Install it first; the block,
-report and availability plugins require local build 2026101700 or later.
-Use all four components from the same stable release.
+The local plugin can run on its own. Both editions use the same optional
+block, report and availability plugins at version `1.2.0` (build `2026101700`).
+Each requires local build `2026101700` or later.
 
 ## Installation and upgrade
 
-Obtain the official 1.2.0 component installers and SHA256SUMS from Solutto.
-The product repositories and their GitHub releases retain their existing access
-permissions; recipients receive the source code and GPL notices in each ZIP.
+Back up the database, Moodle code and `moodledata` together. If you receive a
+bundle, extract it first to find the individual plugin ZIPs. Verify the
+SHA-256 checksums when supplied.
 
-Back up the Moodle database, code and moodledata before upgrading. Verify the
-asset hashes. If given the suite bundle, extract it first: it contains four
-individual installers and optional language packs. Upload each component ZIP
-through Site administration > Plugins > Install plugins. Alternatively, extract
-its `sltimetracking` directory into the component's directory from the table.
-Complete Moodle's administrator upgrade process, with the local plugin first.
+### New installation
+
+Install the local engine first, then the block, report and availability
+condition as needed. Choose one installation method.
+
+- **Moodle interface** — Upload each component ZIP through **Site administration
+  → Plugins → Install plugins** and follow the prompts.
+- **File system** — Place each extracted `sltimetracking` folder at the path
+  shown in the table. Paths are relative to the Moodle root in 4.5 and to
+  `public/` in 5.3. For example, check that the 5.3 engine has a file at
+  `public/local/sltimetracking/version.php`. Complete installation under
+  **Site administration → Notifications**.
 
 No dependency-manager or JavaScript build step is required for installation.
 The native Moodle features do not require an external service subscription.
-LXP and Attendance Register are optional integrations, independently configured.
+
+### Upgrading to Moodle 5.3
+
+1. Test the upgrade on a copy of your site. Record course balances, session
+   totals, report permissions and access conditions for comparison.
+2. Put the site in maintenance mode and take a fresh backup. Keep all installed
+   Time Tracking components and their data. Uninstalling a plugin can delete data.
+3. Before running the Moodle upgrade, place the `1.2.3+commercial` engine and
+   your installed companion plugins in the corresponding Moodle 5.3 `public/`
+   directories. If you already run `1.2.1+commercial` on Moodle 5.3, update only
+   the engine. Sites staying on Moodle 4.5 should keep `1.2.2+commercial`.
+4. Run the upgrade under **Site administration → Notifications**. Compare the
+   learner block, reports, permissions and access conditions with your records
+   before reopening the site. If you need to roll back, restore the database,
+   code and `moodledata` together from the same backup.
 
 ## Initial setup
 
@@ -65,8 +96,8 @@ Do not treat an attendance reading as a second time producer.
 ## Languages
 
 English is the base language. Spanish (`es`), Portuguese (`pt`, Portugal) and
-French (`fr`) translations are supplied separately, with 312 strings per language
-across the four components. Install the selected Moodle core language pack first.
+French (`fr`) translations are supplied separately. Install the selected Moodle
+core language pack first.
 
 Merge the supplied `es_local`, `pt_local` or `fr_local` directory into
 `moodledata/lang`, preserving existing customizations and filesystem ownership.
@@ -76,16 +107,17 @@ updating language files, then select the language in site or user preferences.
 
 Administrative CLI tools accept `--lang=en`, `--lang=es`, `--lang=pt` or
 `--lang=fr` when the corresponding core language pack is installed. JSON/CSV
-field names and public API contracts stay unchanged. AMOS contribution files
-are included for later submission; AMOS publication is a separate process.
+field names and public API contracts stay unchanged.
 
 ## Compatibility and privacy
 
-Minimum Moodle version: 4.1. Retained functional evidence covers the recorded
-Moodle 4.1/PHP 8.1, 4.5/PHP 8.3 and 5.3/PHP 8.3 profiles. Moodle 5.0–5.2 have
-static review only. Database validation covers MySQL/MariaDB; PostgreSQL is
-outside the tested support scope and has not been validated for 1.2.0.
-Capacity for 100 concurrent users is not certified.
+The commercial editions support Moodle 4.5.x and 5.3.x with MySQL or MariaDB.
+We tested a clean install on Moodle 5.3.0, an update from `1.2.1+commercial`
+on 5.3.0 and a migration from Moodle 4.5.15 with `1.2.2+commercial` to Moodle
+5.3.0 with `1.2.3+commercial`. The migration ran on PHP 8.3.35 and MariaDB
+11.4.10 and preserved all 125 test sessions, 88,531 seconds of recognised
+time and 24 balances. PostgreSQL and capacity for 100 concurrent users are
+outside the tested scope.
 
 The local plugin processes user/course/activity identifiers, tracking sessions,
 recognised time, request/ownership controls and historical adjustment evidence.
@@ -96,23 +128,20 @@ and access permissions for your site.
 
 ## Support and source
 
+For purchase questions, covered support or a missing installer, email
+<info@soluttoconsulting.com> privately with the product name and the email
+address used for the order. Keep order details out of public issues.
+
 [Open a bug report or feature request](https://github.com/Solutto-Consulting/moodle-sltimetracking-support/issues/new/choose).
 Include the component/version, Moodle/PHP/database versions, steps to reproduce,
 expected and actual behavior, and sanitized diagnostics. Exclude credentials,
 tokens and learner personal data from public reports. For a security
-vulnerability, follow SECURITY.md.
+vulnerability, follow the [private reporting instructions](SECURITY.md).
 
-The source repositories are available to authorised recipients and reviewers:
+The distribution includes source code under the [GNU GPL v3 or later](LICENSE).
+Your GPL rights continue after commercial coverage ends. Preserve the licence
+and notices when redistributing or modifying the software.
 
-- [Local](https://github.com/Solutto-Consulting/moodle-local-sltimetracking)
-- [Block](https://github.com/Solutto-Consulting/moodle-block-sltimetracking)
-- [Report](https://github.com/Solutto-Consulting/moodle-report-sltimetracking)
-- [Availability](https://github.com/Solutto-Consulting/moodle-availability-sltimetracking)
-
-Source distributions include LICENSE, NOTICE, preferred JavaScript sources,
-compiled modules and build instructions. Preserve the license and notices when
-redistributing or modifying the software. Installation, support and other
-services may be offered separately.
-
-The official Solutto GitHub release is separate from Moodle Marketplace
-submission and approval. No Marketplace approval or listing is claimed here.
+**Solutto Consulting LLC** and Gilson Rincón <gilson.rincon@soluttoconsulting.com>
+develop, document and review this independent product. Moodle is a trademark
+of Moodle Pty Ltd.
